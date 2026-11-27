@@ -1,0 +1,70 @@
+name: Build Web
+
+# 推送到 self 分支或手动触发时，自动构建 /gui/ 网页包并滚动更新 oasx-web-latest Release，
+# 供 OASA 容器构建与 OAS 网页控制台在线更新直接拉取。
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "self"
+    paths:
+      - "lib/**"
+      - "web/**"
+      - "pubspec.yaml"
+      - ".github/workflows/build-web.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: oasx-web-latest
+  cancel-in-progress: false
+
+env:
+  FLUTTER_VERSION: "3.35.1"
+
+jobs:
+  build:
+    name: Build and publish oasx-web.zip
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+          pub-cache: true
+
+      - name: Pub get
+        run: flutter pub get
+
+      # 挂载路径为 /gui/，base-href 必须一致
+      - name: Build web
+        run: flutter build web --release --base-href /gui/
+
+      - name: Pack bundle
+        run: |
+          cd build/web
+          zip -qr ../../oasx-web.zip .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oasx-web
+          path: oasx-web.zip
+          retention-days: 14
+
+      - name: Publish to rolling release oasx-web-latest
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || github.token }}
+        run: |
+          if ! gh release view oasx-web-latest --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create oasx-web-latest --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --title "OASX Web" \
+              --notes "滚动更新的网页版构建（--base-href /gui/），OASA 容器与 OAS 网页端更新从此处拉取。"
+          fi
+          gh release upload oasx-web-latest oasx-web.zip --repo "$GITHUB_REPOSITORY" --clobber
