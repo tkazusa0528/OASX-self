@@ -42,9 +42,37 @@ jobs:
       - name: Pub get
         run: flutter pub get
 
-      # 挂载路径为 /gui/，base-href 必须一致
+      # 挂载路径为 /gui/，base-href 必须一致；同时写入提交与分支信息供端内核对
       - name: Build web
-        run: flutter build web --release --base-href /gui/
+        env:
+          BUILD_COMMIT: ${{ github.sha }}
+          BUILD_BRANCH: ${{ github.ref_name }}
+          BUILD_REPO: ${{ github.repository }}
+        run: |
+          BUILT_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          flutter build web --release --base-href /gui/ \
+            --dart-define="OASX_WEB_COMMIT=${BUILD_COMMIT}" \
+            --dart-define="OASX_WEB_BRANCH=${BUILD_BRANCH}" \
+            --dart-define="OASX_WEB_REPO=${BUILD_REPO}" \
+            --dart-define="OASX_WEB_BUILT_AT=${BUILT_AT}"
+          python3 - <<'PY'
+          import json
+          import os
+          import pathlib
+
+          path = pathlib.Path("build/web/version.json")
+          data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+          data.update({
+              "commit": os.environ["BUILD_COMMIT"],
+              "branch": os.environ["BUILD_BRANCH"],
+              "repo": os.environ["BUILD_REPO"],
+              "built_at": os.environ["BUILT_AT"],
+          })
+          path.write_text(
+              json.dumps(data, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8",
+          )
+          PY
 
       - name: Pack bundle
         run: |

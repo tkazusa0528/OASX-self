@@ -19,6 +19,28 @@ import 'package:oasx/utils/platform_utils.dart';
 class SystemSettingsCard extends StatelessWidget {
   const SystemSettingsCard({super.key});
 
+  static const String _webCommit = String.fromEnvironment('OASX_WEB_COMMIT');
+  static const String _webBranch = String.fromEnvironment('OASX_WEB_BRANCH');
+  static const String _webBuiltAt = String.fromEnvironment('OASX_WEB_BUILT_AT');
+
+  String _formatWebBuildInfo() {
+    final branch = _webBranch.trim();
+    final commit = _webCommit.trim();
+    final shortCommit = commit.length > 7 ? commit.substring(0, 7) : commit;
+    final refPart = [
+      if (branch.isNotEmpty) branch,
+      if (shortCommit.isNotEmpty) shortCommit,
+    ].join(' @ ');
+    final builtAt = _webBuiltAt.trim();
+    if (refPart.isEmpty && builtAt.isEmpty) {
+      return 'unknown';
+    }
+    if (builtAt.isEmpty) {
+      return refPart;
+    }
+    return refPart.isEmpty ? builtAt : '$refPart ($builtAt)';
+  }
+
   @override
   Widget build(BuildContext context) {
     return SettingCard(
@@ -94,6 +116,11 @@ class SystemSettingsCard extends StatelessWidget {
               ? const SizedBox.shrink()
               : const CheckUpdateButton(),
         ),
+        if (PlatformUtils.isWeb)
+          SettingItem(
+            left: SelectableText('${I18n.webBuildInfo.tr}: ${_formatWebBuildInfo()}'),
+            right: const SizedBox.shrink(),
+          ),
       ],
     );
   }

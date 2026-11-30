@@ -292,7 +292,8 @@ class I18n {
   static const String argsMaxValue = 'args_max_value',
       argsUnsavedPrompt = 'args_unsaved_prompt',
       argsEmpty = 'args_empty',
-      argsLoadFailed = 'args_load_failed';
+      argsLoadFailed = 'args_load_failed',
+      webBuildInfo = 'web_build_info';
   static const String home = 'Home', about = 'About', updater = 'Updater';
   static const String tool = 'Tool', taskList = 'TaskList', script = 'Script';
   static const String restart = 'Restart',

@@ -252,6 +252,7 @@ final Map<String, String> _us_ui = {
   I18n.argsUnsavedPrompt: 'There are unsaved changes. Discard them?',
   I18n.argsEmpty: 'No configurable parameters for this task',
   I18n.argsLoadFailed: 'Failed to load task parameters',
+  I18n.webBuildInfo: 'Web branch / commit',
   I18n.taskManage: 'Task Manager',
   I18n.taskManageTitle: 'Task Manager',
   I18n.taskSearchHint: 'Search tasks',

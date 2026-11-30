@@ -316,5 +316,6 @@ final Map<String, String> _cn_ui = {
   I18n.argsUnsavedPrompt: '当前有未保存的修改，是否放弃？',
   I18n.argsEmpty: '该任务暂无可配置参数',
   I18n.argsLoadFailed: '任务参数读取失败',
+  I18n.webBuildInfo: '网页分支 / 提交',
   I18n.success: '成功',
 };
