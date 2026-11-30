@@ -213,6 +213,12 @@ class _ApiSettingsGroupsState extends State<ApiSettingsGroups> {
         ]),
       );
     }
-    return ExpansionTileGroup(spaceBetweenItem: 10, children: sections);
+    // Keep section states stable across parent rebuilds instead of ExpansionTileGroup,
+    // which regenerates GlobalKeys in didUpdateWidget when expansionKey is omitted.
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 10,
+      children: sections,
+    );
   }
 }
