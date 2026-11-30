@@ -49,7 +49,7 @@ jobs:
           BUILD_BRANCH: ${{ github.ref_name }}
           BUILD_REPO: ${{ github.repository }}
         run: |
-          BUILT_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          export BUILT_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           flutter build web --release --base-href /gui/ \
             --dart-define="OASX_WEB_COMMIT=${BUILD_COMMIT}" \
             --dart-define="OASX_WEB_BRANCH=${BUILD_BRANCH}" \

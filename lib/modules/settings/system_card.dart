@@ -118,7 +118,11 @@ class SystemSettingsCard extends StatelessWidget {
         ),
         if (PlatformUtils.isWeb)
           SettingItem(
-            left: SelectableText('${I18n.webBuildInfo.tr}: ${_formatWebBuildInfo()}'),
+            left: Expanded(
+              child: SelectableText(
+                '${I18n.webBuildInfo.tr}: ${_formatWebBuildInfo()}',
+              ),
+            ),
             right: const SizedBox.shrink(),
           ),
       ],
