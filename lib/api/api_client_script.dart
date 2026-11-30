@@ -56,7 +56,16 @@ extension ApiClientScriptX on ApiClient {
         options: fresh ? _noCacheOptions() : null,
       ),
     );
-    return res.data ?? {};
+    // Surface failures instead of returning {} so callers do not render an empty form.
+    if (!res.isSuccess || res.data is! Map) {
+      final message = res.error?.trim();
+      throw StateError(
+        (message != null && message.isNotEmpty)
+            ? message
+            : I18n.argsLoadFailed.tr,
+      );
+    }
+    return Map<String, dynamic>.from(res.data as Map);
   }
 
   /// Persists one task argument through the generic value endpoint.

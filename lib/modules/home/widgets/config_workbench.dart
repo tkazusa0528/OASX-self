@@ -84,7 +84,9 @@ class ConfigWorkbench extends StatelessWidget {
     );
     return LayoutBuilder(
       builder: (context, constraints) {
-        if (constraints.maxWidth < 850 || constraints.maxHeight < 540) {
+        final effectiveHeight =
+            constraints.maxHeight + MediaQuery.viewInsetsOf(context).bottom;
+        if (constraints.maxWidth < 850 || effectiveHeight < 540) {
           return legacy;
         }
         return DesktopWorkbench(

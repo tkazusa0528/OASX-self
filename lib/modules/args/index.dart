@@ -150,6 +150,16 @@ class Args extends StatelessWidget {
                       groupNames: groupNames,
                       layout: layout,
                     )
+                  : groupNames.isEmpty && taskLists.isEmpty
+                  ? Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 32),
+                      child: Center(
+                        child: Text(
+                          I18n.argsEmpty.tr,
+                          style: Theme.of(context).textTheme.bodyMedium,
+                        ),
+                      ),
+                    )
                   : Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [

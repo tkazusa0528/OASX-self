@@ -93,7 +93,24 @@ class _TaskParameterPanelState extends State<TaskParameterPanel> {
                 }
                 if (snapshot.hasError) {
                   return Center(
-                    child: Text('${I18n.error.tr}: ${snapshot.error}'),
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            '${I18n.error.tr}: ${snapshot.error}',
+                            textAlign: TextAlign.center,
+                          ),
+                          const SizedBox(height: 12),
+                          FilledButton.icon(
+                            onPressed: _reloadCurrentTask,
+                            icon: const Icon(Icons.refresh_rounded),
+                            label: Text(I18n.retry.tr),
+                          ),
+                        ],
+                      ),
+                    ),
                   );
                 }
                 return Args(
@@ -179,6 +196,7 @@ class _TaskParameterPanelState extends State<TaskParameterPanel> {
       config: _scriptName,
       task: _taskName,
       stagingMode: true,
+      fresh: true,
       scopeScripts: scope,
       saveArgumentOverride: (config, task, group, argument, type, value) {
         return widget.controller.applyLinkedSetArgument(

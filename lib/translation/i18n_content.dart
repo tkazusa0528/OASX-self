@@ -290,7 +290,9 @@ class I18n {
       argsInvalidEnum = 'args_invalid_enum',
       argsMinValue = 'args_min_value';
   static const String argsMaxValue = 'args_max_value',
-      argsUnsavedPrompt = 'args_unsaved_prompt';
+      argsUnsavedPrompt = 'args_unsaved_prompt',
+      argsEmpty = 'args_empty',
+      argsLoadFailed = 'args_load_failed';
   static const String home = 'Home', about = 'About', updater = 'Updater';
   static const String tool = 'Tool', taskList = 'TaskList', script = 'Script';
   static const String restart = 'Restart',
