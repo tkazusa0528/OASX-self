@@ -50,7 +50,10 @@ jobs:
           BUILD_REPO: ${{ github.repository }}
         run: |
           export BUILT_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          # 禁用外网 CDN 与 ServiceWorker：强制走本地 /gui/canvaskit/ 并省去本地回环双重拉取阻塞。
           flutter build web --release --base-href /gui/ \
+            --no-web-resources-cdn \
+            --pwa-strategy=none \
             --dart-define="OASX_WEB_COMMIT=${BUILD_COMMIT}" \
             --dart-define="OASX_WEB_BRANCH=${BUILD_BRANCH}" \
             --dart-define="OASX_WEB_REPO=${BUILD_REPO}" \

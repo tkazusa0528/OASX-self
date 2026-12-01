@@ -33,9 +33,10 @@ class ScriptService extends GetxService {
   }
 
   @override
-  Future<void> onInit() async {
+  void onInit() {
     _loadAutoScriptListFromStorage();
-    await reloadFromServer();
+    // 后台异步加载配置与 WebSocket，避免在 runApp() 首帧渲染前串行阻塞启动。
+    unawaited(reloadFromServer());
     super.onInit();
   }
 
@@ -88,10 +89,8 @@ class ScriptService extends GetxService {
   }
 
   void syncScriptOrder(Iterable<String> scripts) {
-    final normalized = scripts
-        .map((e) => e.trim())
-        .where((e) => e.isNotEmpty)
-        .toList();
+    final normalized =
+        scripts.map((e) => e.trim()).where((e) => e.isNotEmpty).toList();
     scriptOrderList.value = normalized;
     for (final name in normalized) {
       if (!scriptModelMap.containsKey(name)) {
@@ -99,9 +98,8 @@ class ScriptService extends GetxService {
       }
     }
     final validSet = normalized.toSet();
-    final stale = scriptModelMap.keys
-        .where((e) => !validSet.contains(e))
-        .toList();
+    final stale =
+        scriptModelMap.keys.where((e) => !validSet.contains(e)).toList();
     for (final name in stale) {
       deleteScriptModel(name);
     }
